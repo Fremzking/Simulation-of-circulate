@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+
+        /*Création de l'objet feux de circulation*/
+        class feu_cir {
+            constructor(géo_location) {
+                this.géo_location = géo_location;
+                this.color = ["green", "orange", "red"];
+                this.statement = ["blocked", "pass"];
+            }
+
+            color_variation() {
+                let i = Math.floor(Math.random()*3);
+                return this.color[i];
+                
+            }
+
+            statement_variation() {
+                let i = Math.floor(Math.random()*2);
+                return this.statement[i];    
+            }
+        }
+
+        /*Création des feux tricolores*/
+        let feu1 = new feu_cir("Nord_Est")
+        let feu2 = new feu_cir("Nord_Ouest")
+
+
+        /*SIMULATION CIRCULATION*/
+        setInterval(()=>{
+        let stat1 = feu1.statement_variation();
+        let stat2 = feu2.statement_variation();
+
+
+        let color1 = feu1.color_variation();
+        let color2 = feu2.color_variation();
+        try {if (color1 === "green") {
+            console.log("Le feu tricolore du Nord_Est est : vert ")
+            console.log("Les véhicules passent normalement")
+            if(color2 === "orange") {
+                setTimeout(()=>{
+                    console.log("Les véhicules Nord_Ouest commencent a ralentir" )
+                }, 1000)
+            }
+        } else if (color1 === "orange") {
+            conole.log("Les véhicules Nord_Est commencent à ralentir");
+            let color2 = feu2.color_variation();
+            if(color2 === "red") {
+                setTimeout(()=>{
+                    console.log("Les véhicules Nord_Ouest sont à l'arrêt" )
+                }, 1000)}
+            } else if (color1 === "red") {
+            console.log("Les véhicules Nord_Est se sont arrêtés")
+            let color2 = feu2.color_variation()
+            if(color2 === "green") {
+                setTimeout(()=>{
+                    console.log("Le feux tricolore du Nord_Ouest circulent")
+                    console.log("Les véhicules Nord_Ouest sont en train de circulés" )
+                }, 1000) } else {
+                    throw new Error("Il y'a un problème")
+                }
+            }} catch(erreur) {
+                if (color1 === color2) {
+                    console.log("Circulation impossible : les deux feux sont à la même signalisation")
+                } else if (stat1 === "blocked" || stat2 === "blocked") {
+                    console.log("Circulation impossible : un des feux est en panne")
+                } else if ((color1 === "green" && color2 === "red")||(color1 === "red" && color2 === "green")) {
+                    console.log("Circulation impossible : mauvaise coordination des feux")
+                }
+            }}, 4000)
+        /* setInterval(()=>{
+            try {
+            let color1 = feu1.color_variation();
+            let color2 = feu2.color_variation();
+            let stat1 = feu1.statement_variation();
+            let stat2 = feu2.statement_variation();
+
+            console.log("Le feu tricolore du Nord_Est est :", color1);
+            console.log("Le feu tricolore du Nord_Ouest est :", color2);
+
+            if (stat1 !== "pass" || stat2 !== "pass") {
+                throw new Error("Un des feux est en panne")}
+
+            if (color1 === "green" && color2 === "red") {
+                console.log("Les véhicules Nord_Est passent");
+            } else if (color1 === "red" && color2 === "green") {
+                console.log("Les véhicules Nord_Ouest passent");
+            } else if (color1 === "red" && color2 === "orange") {
+                console.log("Préparation à l'arrêt!!");
+            } else if (color1 === "orange" && color2 === "red") {
+                console.log("Préparation à l'arrêt!!")
+            } else {
+                throw new Error("Circulation impossible !");
+            }} catch (erreur) {
+                console.log("Les feux sont de même couleurs circulation impossible")
+            }}, 4000)*/
+
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>
+
